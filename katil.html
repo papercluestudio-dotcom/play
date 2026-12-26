@@ -2291,7 +2291,8 @@ const say=o=>{net.send(o)};const rs=n=>Math.random()*n|0,kar=L=>{L=[...L];for(le
 function dagit(P){const N=P.length,M=Math.max(6,N),C=kar([...Array(8).keys()]).slice(0,M),kr=C.map(c=>({c,p:null})),yer=kar([...Array(M).keys()]).slice(0,N);P.forEach((p,i)=>kr[yer[i]].p=p.id);
 const v=[...Array(9).keys()].filter(i=>!(G.vs||[]).includes(i)),vk=v.length?v[rs(v.length)]:rs(9);G.vs=v.length>1?[...(G.vs||[]),vk]:[vk];
 const K=rs(M),yr=[...Array(9).keys()],dos=['k'+K,'s'+rs(6),'y'+rs(9)],L=kar([...kr.map((_,i)=>'k'+i),...[0,1,2,3,4,5].map(i=>'s'+i),...yr.map(i=>'y'+i)].filter(c=>!dos.includes(c))),sak={};
-if(N==2)kar(yr).slice(0,4).forEach(i=>sak[i]=L.pop());
+if(N==2){const y_=kar(yr).slice(0,4);[...'ksyy'].forEach((h,i)=>sak[y_[i]]=L.splice(L.findIndex(c=>c[0]==h),1)[0])}
+const ts=kar([...'ksy']).join('');L.sort((a,b)=>ts.indexOf(a[0])-ts.indexOf(b[0]));/* türler sırayla dağıtılır: her türde en fazla 1 fark */
 const al_=N==1?kr.map((_,i)=>i):kr.map((_,i)=>i).filter(i=>kr[i].p),b=N==1?kr.findIndex(k=>k.p):rs(N),el=kr.map(()=>[]);for(let i=0;L.length;i++)el[al_[(b+i)%al_.length]].push(L.pop());
 kr.forEach((x,i)=>x.n=el[i].length);return{kr,K,vk,yr,dos,el,sak,gor:kr.map(()=>[])}}
 function yay(){if(!G)return;G.v=Math.max(Date.now()*10,(G.v||0)+1);const s={...G,t:'st'};delete s.gz;delete s.vs;if(s.sah){s.sah={...s.sah,cv:Object.keys(s.sah.cv).map(Number)}}say(s);LS.s('oda',{G,code,dil,z:Date.now()});al(JSON.parse(JSON.stringify(s)))}
